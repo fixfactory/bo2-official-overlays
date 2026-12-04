@@ -69,6 +69,11 @@
         "hasTC": true,
         "hasABS": true
     },
+    "lamborghinievogt3": {
+        "isGT3": true,
+        "hasTC": true,
+        "hasABS": true
+    },
     "bmwm4gt4": {
         "isGT4": true,
         "hasTC": true,
