@@ -997,6 +997,15 @@
                             </styles:SHToggleCheckbox>
                         </StackPanel>
 
+                        <StackPanel Orientation="Horizontal">
+                            <styles:SHToggleCheckbox 
+                                 ToolTip="Show the total fuel tank level needed at the next stop instead of the fuel to add." 
+                                 HorizontalAlignment="Left" Margin="0,0,4,8"
+                                 IsChecked="{Binding Plugin.Modules[FuelCalcModule].Settings.ShowFillTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                Show 'Fill To' instead of fuel to 'Add'
+                            </styles:SHToggleCheckbox>
+                        </StackPanel>
+
                         <styles:SHToggleCheckbox 
                             ToolTip="Enable a fuel warning before the race when the current setup is under-fueled." 
                             HorizontalAlignment="Left" Margin="0,0,4,8"

@@ -46,6 +46,7 @@ namespace benofficial2.Plugin
         public bool AutoFuelEnabled { get; set; } = false;
         public int ConsumptionRecentLapCount { get; set; } = 3;
         public int ConsumptionPercentile { get; set; } = 75;
+        public bool ShowFillTo { get; set; } = false;
 
         // Legacy properties for backwards compatibility (saved pre 3.0)
         public string FuelReserveString { get => FuelReserveLiters.ValueString; set => FuelReserveLiters.ValueString = value; }
@@ -104,6 +105,7 @@ namespace benofficial2.Plugin
         public bool PitWindowIndicatorOn { get; internal set; } = false;
         public int PitStopsNeeded { get; internal set; } = 0;
         public double RefuelNeeded { get; internal set; } = 0.0;
+        public double FillTo { get; internal set; } = 0.0;
         public double ExtraFuelAtFinish { get; internal set; } = 0.0;
         public bool WarningVisible { get; internal set; } = false;
         public int TrackerValidLapCount { get { return _consumptionTracker.GetValidLapCount(); } }
@@ -115,6 +117,8 @@ namespace benofficial2.Plugin
 
         public const int MaxSessions = 6;
         public List<FuelCalcSession> Sessions { get; internal set; }
+
+        public override int UpdatePriority => 40;
 
         public override void Init(PluginManager pluginManager, benofficial2 plugin)
         {
@@ -136,6 +140,7 @@ namespace benofficial2.Plugin
             plugin.AttachDelegate(name: "FuelCalc.ConsumptionPercentile", valueProvider: () => Settings.ConsumptionPercentile);
             plugin.AttachDelegate(name: "FuelCalc.EnablePreRaceWarning", valueProvider: () => Settings.EnablePreRaceWarning);
             plugin.AttachDelegate(name: "FuelCalc.EvenFuelStints", valueProvider: () => Settings.EvenFuelStints);
+            plugin.AttachDelegate(name: "FuelCalc.ShowFillTo", valueProvider: () => Settings.ShowFillTo);
             plugin.AttachDelegate(name: "FuelCalc.AutoFuelEnabled", valueProvider: () => Settings.AutoFuelEnabled);
             plugin.AttachDelegate(name: "FuelCalc.Visible", valueProvider: () => StartFuelCalculatorVisible);
             plugin.AttachDelegate(name: "FuelCalc.BestLapTime", valueProvider: () => BestLapTime);
@@ -156,6 +161,7 @@ namespace benofficial2.Plugin
             plugin.AttachDelegate(name: "FuelCalc.PitWindowIndicatorOn", valueProvider: () => PitWindowIndicatorOn);
             plugin.AttachDelegate(name: "FuelCalc.PitStopsNeeded", valueProvider: () => PitStopsNeeded);
             plugin.AttachDelegate(name: "FuelCalc.RefuelNeeded", valueProvider: () => RefuelNeeded);
+            plugin.AttachDelegate(name: "FuelCalc.FillTo", valueProvider: () => FillTo);
             plugin.AttachDelegate(name: "FuelCalc.ExtraFuelAtFinish", valueProvider: () => ExtraFuelAtFinish);
             plugin.AttachDelegate(name: "FuelCalc.WarningVisible", valueProvider: () => WarningVisible);
             plugin.AttachDelegate(name: "FuelCalc.Tracker.ValidLapCount", valueProvider: () => TrackerValidLapCount);
@@ -609,6 +615,7 @@ namespace benofficial2.Plugin
                     out int pitWindowLap,
                     out int pitStopsNeeded,
                     out double refuelNeeded,
+                    out double fillTo,
                     out bool pitIndicatorOn,
                     out bool pitWindowIndicatorOn,
                     out double extraFuelAtFinish,
@@ -619,6 +626,7 @@ namespace benofficial2.Plugin
             PitWindowLap = pitWindowLap;
             PitStopsNeeded = pitStopsNeeded;
             RefuelNeeded = refuelNeeded;
+            FillTo = fillTo;
             PitIndicatorOn = pitIndicatorOn;
             PitWindowIndicatorOn = pitWindowIndicatorOn;
             ExtraFuelAtFinish = extraFuelAtFinish;
@@ -646,6 +654,7 @@ namespace benofficial2.Plugin
             out int pitWindowLap,
             out int pitStopsNeeded,
             out double refuelNeeded,
+            out double fillTo,
             out bool pitIndicatorOn,
             out bool pitWindowIndicatorOn,
             out double extraFuelAtFinish,
@@ -657,6 +666,7 @@ namespace benofficial2.Plugin
                 pitLap = 0;
                 pitStopsNeeded = 0;
                 refuelNeeded = 0.0;
+                fillTo = 0.0;
                 pitWindowLap = 0;
                 pitIndicatorOn = false;
                 pitWindowIndicatorOn = false;
@@ -707,12 +717,14 @@ namespace benofficial2.Plugin
                 if (evenFuelStints)
                 {
                     // Don't fill up the tank to the maximum so that each stint is evenly fueled.
-                    refuelNeeded = Math.Max(0.0, Math.Min(maxFuelAllowed, (fuelToFinishSafe / pitStopsNeeded)) - fuelLeftAtStop);
+                    fillTo = Math.Min(maxFuelAllowed, fuelToFinishSafe / pitStopsNeeded);
                 }
                 else
                 {
-                    refuelNeeded = Math.Max(0.0, Math.Min(maxFuelAllowed, fuelToFinishSafe) - fuelLeftAtStop);
+                    fillTo = Math.Min(maxFuelAllowed, fuelToFinishSafe);
                 }
+
+                refuelNeeded = Math.Max(0.0, fillTo - fuelLeftAtStop);
 
                 double maxRefuel = maxFuelAllowed * pitStopsNeeded;
                 double maxRefuelSafe = Math.Max(0.0, maxRefuel - fuelReserve);
@@ -752,7 +764,8 @@ namespace benofficial2.Plugin
 
                         pitIndicatorOn = true;
                         pitStopsNeeded = (int)Math.Floor(fuelToFinishSafe / maxFuelAllowed) + 1;
-                        refuelNeeded = Math.Max(0.0, Math.Min(maxFuelAllowed, fuelToFinishSafe) - fuelLevel);
+                        fillTo = Math.Min(maxFuelAllowed, fuelToFinishSafe);
+                        refuelNeeded = Math.Max(0.0, fillTo - fuelLevel);
                         pitWindowLap = currentLap;
                         pitWindowIndicatorOn = true;
                     }
@@ -761,6 +774,7 @@ namespace benofficial2.Plugin
                         pitIndicatorOn = false;
                         pitStopsNeeded = 0;
                         refuelNeeded = 0.0;
+                        fillTo = 0.0;
                         pitWindowLap = 0;
                         pitWindowIndicatorOn = false;
                     }
@@ -771,6 +785,7 @@ namespace benofficial2.Plugin
                     pitIndicatorOn = pitLap == currentLap;
                     pitStopsNeeded = 0;
                     refuelNeeded = 0.0;
+                    fillTo = 0.0;
                     pitWindowLap = 0;
                     pitWindowIndicatorOn = false;
                 }

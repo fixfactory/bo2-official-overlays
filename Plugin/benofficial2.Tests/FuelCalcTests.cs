@@ -47,6 +47,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -87,6 +88,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -97,6 +99,7 @@ namespace benofficial2.Tests
             Assert.AreEqual(pitWindowLap, 0);
             Assert.AreEqual(pitStopsNeeded, 0);
             Assert.AreEqual(refuelNeeded, 0.0, Constants.FuelEpsilon);
+            Assert.AreEqual(fillTo, 0.0, Constants.FuelEpsilon);
             Assert.AreEqual(pitIndicatorOn, false);
             Assert.AreEqual(pitWindowIndicatorOn, false);
             Assert.AreEqual(extraFuelAtFinish, 59.5, Constants.FuelEpsilon);
@@ -127,6 +130,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -137,6 +141,7 @@ namespace benofficial2.Tests
             Assert.AreEqual(pitWindowLap, 63);
             Assert.AreEqual(pitStopsNeeded, 1);
             Assert.AreEqual(refuelNeeded, 30.805, Constants.FuelEpsilon);
+            Assert.AreEqual(fillTo, 31.305, Constants.FuelEpsilon);
             Assert.AreEqual(pitIndicatorOn, false);
             Assert.AreEqual(pitWindowIndicatorOn, false);
             Assert.AreEqual(extraFuelAtFinish, 0.0, Constants.FuelEpsilon);
@@ -167,6 +172,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -207,6 +213,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -247,6 +254,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -287,6 +295,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -327,6 +336,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -337,6 +347,7 @@ namespace benofficial2.Tests
             Assert.AreEqual(pitWindowLap, 24);
             Assert.AreEqual(pitStopsNeeded, 2);
             Assert.AreEqual(refuelNeeded, 40.4025, Constants.FuelEpsilon);
+            Assert.AreEqual(fillTo, 40.9025, Constants.FuelEpsilon);
             Assert.AreEqual(pitIndicatorOn, false);
             Assert.AreEqual(pitWindowIndicatorOn, false);
             Assert.AreEqual(extraFuelAtFinish, 0.0, Constants.FuelEpsilon);
@@ -367,6 +378,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -409,6 +421,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -451,6 +464,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -493,6 +507,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -535,6 +550,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -545,6 +561,7 @@ namespace benofficial2.Tests
             Assert.AreEqual(7, pitWindowLap);
             Assert.AreEqual(1, pitStopsNeeded);
             Assert.AreEqual(0.21859646978611902, refuelNeeded, Constants.FuelEpsilon);
+            Assert.AreEqual(0.21859646978611902 + 0.32208803296089172, fillTo, Constants.FuelEpsilon);
             Assert.AreEqual(true, pitIndicatorOn);
             Assert.AreEqual(true, pitWindowIndicatorOn);
             Assert.AreEqual(0.0, extraFuelAtFinish, Constants.FuelEpsilon);
@@ -576,6 +593,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
@@ -617,6 +635,7 @@ namespace benofficial2.Tests
                 out int pitWindowLap,
                 out int pitStopsNeeded,
                 out double refuelNeeded,
+                out double fillTo,
                 out bool pitIndicatorOn,
                 out bool pitWindowIndicatorOn,
                 out double extraFuelAtFinish,
