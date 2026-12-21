@@ -56,16 +56,10 @@ function getRelativeTextColor(index)
     const blue = '#43B7EA'
     const white = 'White'
 
-    const highlighted = '#EBAE00'
+    const highlighted = '#FFFFCC00'
 
     if (index == 0)
-    {
-        const highlight = isnull($prop('benofficial2.Relative.HighlightPlayerRow'), false)
-        if (highlight) 
-            return white
-
         return highlighted
-    }
 
     if (!isRace()) 
         return white

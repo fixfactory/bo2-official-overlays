@@ -71,6 +71,14 @@ function getLapTimingVisible(classIdx, rowIdx)
     return true;
 }
 
+function getStandingsTextColor(classIdx, rowIdx)
+{
+    if (!getStandingsProp(classIdx, rowIdx, 'IsHighlighted'))
+        return 'White'
+        
+    return $prop('variable.PlayerNameTextColor')
+}
+
 function getLicenseColor(classIdx, rowIdx)
 {
     const license = isnull(getStandingsProp(classIdx, rowIdx, 'License'), 'R');
@@ -123,24 +131,24 @@ function getLicenseBackColor(classIdx, rowIdx)
 {
     const license = isnull(getStandingsProp(classIdx, rowIdx, 'License'), 'R');
     if (license == 'P')
-        return '#35036F'
+        return '#6935036F'
 
     if (license == 'A')
-        return '#032F6F'
+        return '#69032F6F'
 
     if (license == 'B')
-        return '#175509'
+        return '#69175509'
 
     if (license == 'C')
-        return '#50410A'
+        return '#6950410A'
 
     if (license == 'D')
-        return '#692C09'
+        return '#69692C09'
 
     if (license == 'R')
-        return '#5D1214'
+        return '#695D1214'
 
-    return '#37373F'
+    return '#6937373F'
 }
 
 function getClassColor(classIdx)
