@@ -56,10 +56,6 @@ function getRelativeTextColor(index)
     const blue = '#43B7EA'
     const white = 'White'
 
-    const redInPit = '#913927'
-    const blueInPit = '#276D8C'
-    const whiteInPit = '#828282'
-
     const highlighted = '#EBAE00'
 
     if (index == 0)
@@ -71,36 +67,34 @@ function getRelativeTextColor(index)
         return highlighted
     }
 
-    const inPit = getRelativeProp(index, 'InPit');
-
     if (!isRace()) 
-        return inPit ? whiteInPit : white
+        return white
 
     const lap = getRelativeProp(index, 'CurrentLapHighPrecision');
     const playerLap = getRelativeProp(0, 'CurrentLapHighPrecision');
 
     if (playerLap <= 0 || lap <= 0) 
-        return inPit ? whiteInPit : white
+        return white
 
     let deltaLap = playerLap - lap;
 
     if (index < 0)
     {
         if (deltaLap < -0.75) 
-            return inPit ? redInPit : red
+            return red
 
         if (deltaLap > 0.25) 
-            return inPit ? blueInPit : blue
+            return blue
     }
     else if (index > 0)
     {
         if (deltaLap < -0.25) 
-            return inPit ? redInPit : red
+            return red
 
         if (deltaLap > 0.75) 
-            return inPit ? blueInPit : blue
+            return blue
     }
-    return inPit ? whiteInPit : white
+    return white
 }
 
 function getTireCompoundVisible(index)
@@ -122,8 +116,8 @@ function getClassSof(classIdx)
 
 function truncateToDecimal(num, decimals) 
 {
-  const factor = Math.pow(10, decimals)
-  return (Math.floor(num * factor) / factor).toFixed(decimals)
+    const factor = Math.pow(10, decimals)
+    return (Math.floor(num * factor) / factor).toFixed(decimals)
 }
 
 function formatSafetyRating(license, sr)
