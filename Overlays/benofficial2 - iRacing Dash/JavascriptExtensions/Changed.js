@@ -23,26 +23,22 @@
 // return changed(500, $prop('DataCorePlugin.GameData.CurrentLap'), 'lap')
 function changed(delay, value, name) 
 {
-    const previousValueName = 'previousValue' + name;
-    const changedTimeName = 'changedTime' + name;
+    const previousValueName = 'previousValue' + name
+    const changedTimeName = 'changedTime' + name
 
-    if (root[previousValueName] != null && root[previousValueName] != value)
+    if (getformulavalue(previousValueName) != null && getformulavalue(previousValueName) != value)
+        setformulavalue(changedTimeName, Date.now())
+
+    setformulavalue(previousValueName, value)
+
+    if (getformulavalue(changedTimeName) != null)
     {
-        root[changedTimeName] = Date.now();
-    }
-
-    root[previousValueName] = value;
-
-    if (root[changedTimeName] != null)
-    {
-        const timeSinceChanged = Date.now() - root[changedTimeName];
+        const timeSinceChanged = Date.now() - getformulavalue(changedTimeName)
         if (timeSinceChanged <= delay)
-        {
-            return true;
-        }
+            return true
     }
 
-    return false;
+    return false
 }
 
 // Returns true for the specified delay in miliseconds if the value increased
@@ -52,26 +48,22 @@ function changed(delay, value, name)
 // return isincreasing(500, $prop('DataCorePlugin.GameData.CurrentLap'), 'lap')
 function isincreasing(delay, value, name) 
 {
-    const previousValueName = 'previousValue' + name;
-    const changedTimeName = 'changedTime' + name;
+    const previousValueName = 'previousValue' + name
+    const changedTimeName = 'changedTime' + name
 
-    if (root[previousValueName] != null && root[previousValueName] < value)
+    if (getformulavalue(previousValueName) != null && getformulavalue(previousValueName) < value)
+        setformulavalue(changedTimeName, Date.now())
+
+    setformulavalue(previousValueName, value)
+
+    if (getformulavalue(changedTimeName) != null)
     {
-        root[changedTimeName] = Date.now();
-    }
-
-    root[previousValueName] = value;
-
-    if (root[changedTimeName] != null)
-    {
-        const timeSinceChanged = Date.now() - root[changedTimeName];
+        const timeSinceChanged = Date.now() - getformulavalue(changedTimeName)
         if (timeSinceChanged <= delay)
-        {
-            return true;
-        }
+            return true
     }
 
-    return false;
+    return false
 }
 
 // Returns true for the specified delay in miliseconds if the value decreased
@@ -84,21 +76,17 @@ function isdecreasing(delay, value, name)
     const previousValueName = 'previousValue' + name;
     const changedTimeName = 'changedTime' + name;
 
-    if (root[previousValueName] != null && root[previousValueName] > value)
-    {
-        root[changedTimeName] = Date.now();
-    }
+    if (getformulavalue(previousValueName) != null && getformulavalue(previousValueName) > value)
+        setformulavalue(changedTimeName, Date.now())
 
-    root[previousValueName] = value;
+    setformulavalue(previousValueName, value)
 
-    if (root[changedTimeName] != null)
+    if (getformulavalue(changedTimeName) != null)
     {
-        const timeSinceChanged = Date.now() - root[changedTimeName];
+        const timeSinceChanged = Date.now() - getformulavalue(changedTimeName)
         if (timeSinceChanged <= delay)
-        {
-            return true;
-        }
+            return true
     }
 
-    return false;
+    return false
 }

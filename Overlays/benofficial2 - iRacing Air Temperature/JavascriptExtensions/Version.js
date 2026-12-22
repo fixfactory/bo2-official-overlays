@@ -18,38 +18,37 @@
 
 function checkVersion(versionName, versionNumber)
 {
-    if (root['hide'])
+    if (getformulavalue('hide'))
         return false;
 
-    const checkForUpdates = isnull($prop('benofficial2.CheckForUpdates'), true);
-    if (!checkForUpdates)
+    if (!isnull($prop('benofficial2.CheckForUpdates'), true))
         return false;
 
     const url = 'https://raw.githubusercontent.com/fixfactory/bo2-official-overlays/main/Versions.json';
-    const jsonStr = downloadstringasync(500, url);
+    const jsonStr = downloadstringasync(500, url)
 
     if (jsonStr) 
     {
         if (jsonStr.startsWith("ERROR")) 
         {
-	    	root['hide'] = true
+	    	setformulavalue('hide', true)
 		    return false
         }
 		
         const json = JSON.parse(jsonStr);
         if (isVersionNewer(json[versionName], versionNumber))
         {
-            if (!root['timeChecked'])
-                root['timeChecked'] = Date.now();
+            if (!getformulavalue('timeChecked'))
+                setformulavalue('timeChecked', Date.now())
 
-            if (((Date.now() - root['timeChecked'])) < 5000)
+            if (((Date.now() - getformulavalue('timeChecked'))) < 5000)
                 return true;
         }
 
-        root['hide'] = true;
+        setformulavalue('hide', true)
     }
 
-    return false;
+    return false
 }
 
 function isVersionNewer(v1, v2) 
@@ -80,26 +79,26 @@ function isVersionNewer(v1, v2)
 
 function getErrorMessage()
 {
-    if (!root['timeChanged'])
-        root['timeChanged'] = Date.now()
+    if (!getformulavalue('timeChanged'))
+        setformulavalue('timeChanged', Date.now())
 
-    if (!root['errormessage'])
-        root['errormessage'] = ''
+    if (!getformulavalue('errormessage'))
+        setformulavalue('errormessage', '')
 
     const errorMessage = isnull($prop('benofficial2.ErrorMessage'), '')
-    if (errorMessage != '' && root['errormessage'] != errorMessage)
+    if (errorMessage != '' && getformulavalue('errormessage') != errorMessage)
     {
-        root['errormessage'] = errorMessage
-        root['timeChanged'] = Date.now()
-        root['show'] = true
+        setformulavalue('errormessage', errorMessage)
+        setformulavalue('timeChanged', Date.now())
+        setformulavalue('show', true)
         return errorMessage
     }
 
-    if (((Date.now() - root['timeChanged'])) > 5000)
-        root['show'] = false
+    if (((Date.now() - getformulavalue('timeChanged'))) > 5000)
+        setformulavalue('show', false)
 
-    if (root['show'] == true)
-        return root['errormessage']
+    if (getformulavalue('show') == true)
+        return getformulavalue('errormessage')
 
     return ''
 }

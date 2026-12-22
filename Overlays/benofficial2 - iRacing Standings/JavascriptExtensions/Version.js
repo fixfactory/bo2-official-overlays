@@ -18,71 +18,87 @@
 
 function checkVersion(versionName, versionNumber)
 {
-    if (root['hide'])
-    {
+    if (getformulavalue('hide'))
         return false;
-    }
 
-    const checkForUpdates = isnull($prop('benofficial2.CheckForUpdates'), true);
-    if (!checkForUpdates)
-    {
+    if (!isnull($prop('benofficial2.CheckForUpdates'), true))
         return false;
-    }
 
     const url = 'https://raw.githubusercontent.com/fixfactory/bo2-official-overlays/main/Versions.json';
-
-    const jsonStr = downloadstringasync(500, url);
+    const jsonStr = downloadstringasync(500, url)
 
     if (jsonStr) 
     {
         if (jsonStr.startsWith("ERROR")) 
         {
-	    	root['hide'] = true
+	    	setformulavalue('hide', true)
 		    return false
         }
 		
         const json = JSON.parse(jsonStr);
-        if (json[versionName] != versionNumber) 
+        if (isVersionNewer(json[versionName], versionNumber))
         {
-            if (!root['timeChecked'])
-            {
-                root['timeChecked'] = Date.now();
-            }
+            if (!getformulavalue('timeChecked'))
+                setformulavalue('timeChecked', Date.now())
 
-            if (((Date.now() - root['timeChecked'])) < 5000)
-            {
+            if (((Date.now() - getformulavalue('timeChecked'))) < 5000)
                 return true;
-            }
         }
 
-        root['hide'] = true;
+        setformulavalue('hide', true)
     }
 
-    return false;
+    return false
+}
+
+function isVersionNewer(v1, v2) 
+{
+    // Coerce to string; null/undefined/number → string
+    v1 = (v1 ?? "").toString();
+    v2 = (v2 ?? "").toString();
+
+    const a = v1.split('.').map(n => parseInt(n, 10) || 0);
+    const b = v2.split('.').map(n => parseInt(n, 10) || 0);
+
+    const len = Math.max(a.length, b.length);
+
+    for (let i = 0; i < len; i++) 
+    {
+        const num1 = a[i] ?? 0;
+        const num2 = b[i] ?? 0;
+
+        if (num1 > num2) 
+            return true;
+
+        if (num1 < num2) 
+            return false;
+    }
+
+    return false; // equal or invalid → not newer
 }
 
 function getErrorMessage()
 {
-    if (!root['timeChanged'])
-        root['timeChanged'] = Date.now()
+    if (!getformulavalue('timeChanged'))
+        setformulavalue('timeChanged', Date.now())
 
-    if (!root['errormessage'])
-        root['errormessage'] = ''
+    if (!getformulavalue('errormessage'))
+        setformulavalue('errormessage', '')
 
     const errorMessage = isnull($prop('benofficial2.ErrorMessage'), '')
-    if (errorMessage != '' && root['errormessage'] != errorMessage)
+    if (errorMessage != '' && getformulavalue('errormessage') != errorMessage)
     {
-        root['errormessage'] = errorMessage
-        root['timeChanged'] = Date.now()
-        root['show'] = true
+        setformulavalue('errormessage', errorMessage)
+        setformulavalue('timeChanged', Date.now())
+        setformulavalue('show', true)
         return errorMessage
     }
 
-    if (((Date.now() - root['timeChanged'])) > 5000)
-        root['show'] = false
+    if (((Date.now() - getformulavalue('timeChanged'))) > 5000)
+        setformulavalue('show', false)
 
-    if (root['show'] == true)
-        return root['errormessage']
+    if (getformulavalue('show') == true)
+        return getformulavalue('errormessage')
 
     return ''
 }
