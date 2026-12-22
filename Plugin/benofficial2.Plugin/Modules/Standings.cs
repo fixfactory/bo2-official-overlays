@@ -53,6 +53,7 @@ namespace benofficial2.Plugin
         public bool DeltaVisible { get; set; } = true;
         public bool UseDeltaToPlayer { get; set; } = true;
         public bool InvertDeltaToPlayer { get; set; } = false;
+        public bool AlternateDeltaStyle { get; set; } = false;
         public bool ShowStintLapInRace { get; set; } = true;
         public bool PitDurationVisible { get; set; } = false;
         public bool PitDurationVisibleInRace { get; set; } = false;
@@ -230,6 +231,7 @@ namespace benofficial2.Plugin
             plugin.AttachDelegate(name: $"Standings.LastVisible", valueProvider: () => LastVisible);
             plugin.AttachDelegate(name: $"Standings.DeltaVisible", valueProvider: () => DeltaVisible);
             plugin.AttachDelegate(name: $"Standings.UseDeltaToPlayer", valueProvider: () => Settings.UseDeltaToPlayer);
+            plugin.AttachDelegate(name: $"Standings.AlternateDeltaStyle", valueProvider: () => Settings.AlternateDeltaStyle);
             plugin.AttachDelegate(name: $"Standings.ShowStintLapInRace", valueProvider: () => Settings.ShowStintLapInRace);
             plugin.AttachDelegate(name: $"Standings.PitDurationVisible", valueProvider: () => PitDurationVisible);
             plugin.AttachDelegate(name: $"Standings.UsePitStopDuration", valueProvider: () => Settings.UsePitStopDuration);

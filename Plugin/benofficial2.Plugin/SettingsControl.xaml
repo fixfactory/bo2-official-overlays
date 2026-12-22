@@ -204,6 +204,13 @@
                                 IsChecked="{Binding Plugin.Modules[StandingsModule].Settings.InvertDeltaToPlayer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                                 Invert delta to player
                             </styles:SHToggleCheckbox>
+
+                            <styles:SHToggleCheckbox 
+                                ToolTip="The alternate delta style uses the background color instead of the text color" 
+                                HorizontalAlignment="Left" Margin="8,0,4,8"
+                                IsChecked="{Binding Plugin.Modules[StandingsModule].Settings.AlternateDeltaStyle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                Alternate delta style
+                            </styles:SHToggleCheckbox>
                         </StackPanel>
 
                         <styles:SHToggleCheckbox 
