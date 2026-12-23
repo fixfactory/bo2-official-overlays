@@ -139,12 +139,19 @@
         "isGTP": true,
         "hasTC": true,
         "hasTC2": true,
-        "hasBrakeBiasMigration": true
+        "hasBrakeBiasMigration": true,
+        "hasErs": true,
+        "hasDeployMode": true,
+        "hasDeployModeType2": true
     },
     "acuraarx06gtp": {
         "isGTP": true,
         "hasTC": true,
-        "hasTC2": true
+        "hasTC2": true,
+        "hasBrakeBiasMigration": true,
+        "hasErs": true,
+        "hasDeployMode": true,
+        "hasDeployModeType2": true
     },
     "amvalkyriegtp": {
         "isGTP": true,
@@ -152,11 +159,23 @@
         "hasTC2": true,
         "hasBrakeBiasMigration": true
     },
+    "bmwlmdh": {
+        "isGTP": true,
+        "hasTC": true,
+        "hasTC2": true,
+        "hasBrakeBiasMigration": true,
+        "hasErs": true,
+        "hasDeployMode": true,
+        "hasDeployModeType2": true
+    },
     "porsche963gtp": {
         "isGTP": true,
         "hasTC": true,
         "hasTC2": true,
-        "hasBrakeBiasMigration": true
+        "hasBrakeBiasMigration": true,
+        "hasErs": true,
+        "hasDeployMode": true,
+        "hasDeployModeType2": true
     },
     "ferrari499p": {
         "isGTP": true,
