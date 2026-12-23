@@ -146,6 +146,12 @@
         "hasTC": true,
         "hasTC2": true
     },
+    "amvalkyriegtp": {
+        "isGTP": true,
+        "hasTC": true,
+        "hasTC2": true,
+        "hasBrakeBiasMigration": true
+    },
     "porsche963gtp": {
         "isGTP": true,
         "hasTC": true,
