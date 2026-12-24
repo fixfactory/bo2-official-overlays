@@ -227,8 +227,20 @@ namespace benofficial2.Plugin
             RawDataHelper.TryGetTelemetryData<double>(ref data, out double telemetryBrakeMisc, "dcBrakeMisc");
             RawDataHelper.TryGetTelemetryData<double>(ref data, out double telemetryABS, "dcABS");
             bool hasDynamicRamping = RawDataHelper.TryGetSessionData<string>(ref data, out string setupDynamicRamping, "CarSetup", "DriveBrake", "BrakeSystemConfig", "DynamicRamping");
+
+            // With migration gain, the gain (dcBrakeMisc) is a delta added to the telemetryBB value.
+            // At 0% brake pedal, gain is applied.
+            // At 100% brake pedal, no gain is applied.
+            // Tested with Ferrari 499P.
             bool hasSetupBiasMigrationGain = RawDataHelper.TryGetSessionData<double>(ref data, out double setupBiasMigrationGain, "CarSetup", "Systems", "BrakeSpec", "BiasMigrationGain");
+
+            // With bias migration, the migration (dcABS) is a delta added to the telemetryBB value.
+            // At 0% brake pedal, migration is applied.
+            // At 50% brake pedal, no migration is applied.
+            // At 100% brake pedal, the inverse of migration is applied.
+            // Tested with Valkyrie GTP.
             bool hasSetupBrakeBiasMigration = RawDataHelper.TryGetSessionData<double>(ref data, out double setupBrakeBiasMigration, "CarSetup", "BrakesDriveUnit", "BrakeSpec", "BrakeBiasMigration");
+
             HasBrakeBiasMigration = hasDynamicRamping || hasSetupBiasMigrationGain || hasSetupBrakeBiasMigration || HasTwoPartPeakBrakeBias;
             HasBrakeBias = hasSetupBB || hasTelemetryBB;
 
@@ -239,16 +251,10 @@ namespace benofficial2.Plugin
             }
             else if (hasSetupBiasMigrationGain)
             {
-                // With migration gain, the gain (BrakeMisc) is a delta added to the telemetry BB value when the brake pedal is at 0%.
-                // At 100% brake pedal, no gain is applied.
-                // Tested with Ferrari 499P.
                 TotalBrakeBias = Math.Round(telemetryBB, 2) + telemetryFineBB + telemetryBrakeMisc;
             }
             else if (hasSetupBrakeBiasMigration)
             {
-                // With bias migration, the migration (dcABS) is a delta added to the telemetry BB value when the brake pedal is at 0%.
-                // At 100% brake pedal, no gain is applied.
-                // Tested with Valkyrie GTP.
                 TotalBrakeBias = Math.Round(telemetryBB, 2) + telemetryFineBB + telemetryABS;
             }
             else
@@ -281,17 +287,11 @@ namespace benofficial2.Plugin
             }
             else if (hasSetupBiasMigrationGain)
             {
-                // With migration gain, the gain (BrakeMisc) is a delta added to the telemetry BB value when the brake pedal is at 0%.
-                // At 100% brake pedal, no gain is applied.
-                // Tested with Ferrari 499P.
                 TotalPeakBrakeBias = Math.Round(telemetryBB, 2) + telemetryFineBB;
             }
             else if (hasSetupBrakeBiasMigration)
             {
-                // With bias migration, the migration (dcABS) is a delta added to the telemetry BB value when the brake pedal is at 0%.
-                // At 100% brake pedal, no migration is applied.
-                // Tested with Valkyrie GTP.
-                TotalPeakBrakeBias = Math.Round(telemetryBB, 2) + telemetryFineBB;
+                TotalPeakBrakeBias = Math.Round(telemetryBB, 2) + telemetryFineBB + (telemetryABS * -1.0);
             }
             else
             {
