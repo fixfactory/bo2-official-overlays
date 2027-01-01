@@ -27,6 +27,7 @@ Completely free and supported by [donations](https://streamelements.com/benoffic
 - **[Wind, Track Wetness & Precipitation](#wind-track-wetness--precipitation)**: shows weather-related data fields
 - **[Delta Bar](#delta-bar)**: gives you feedback on your pace with time and speed deltas
 - **[Highlighted Driver](#highlighted-driver)**: shows information about the currently spectated driver
+- **[Pitlane Helper](#pitlane-helper)**: makes it easier to hit and maintain the target pit speed limit
 - **[Dash Overlay](#dash-overlay)**: shows various in-car settings and statuses (DRS, ERS, Fuel, BB, etc.)
 - **[Setup Fuel Calculator](#setup-fuel-calculator)**: when in garage, shows how much fuel is needed for the race
 - **[Setup Cover](#setup-cover)**: For streamers, hides the setup page when in garage
@@ -53,7 +54,7 @@ This overlay shows the current driver inputs in real-time. A graph with **Pedal 
 This overlay shows the live **Leaderboard** for up to 4 car classes. Optional columns: **Car Logo**, **Gap**, **Best Lap Time**, **Last Lap Time**, and **Delta**. See the **benofficial2 plugin** page (in the left menu) for all options.
 
 <p align="center">
-  <img src="Images/Screenshots/Standings-IR18.png" width="450"/>
+  <img src="Images/Screenshots/Standings-IMSA.png" width="450"/>
 </p>
 
 > [!NOTE]
@@ -61,10 +62,10 @@ This overlay shows the live **Leaderboard** for up to 4 car classes. Optional co
 
 ## Relative
 
-This overlay shows the nearby drivers **Ahead & Behind** on-track. This includes cars from every car class. In blue are cars that are a lap down and in red are those a lap ahead. The **Out Lap Indicator** shows when a car is on an out-lap. The last column shows the **Gap** in seconds to that car. The header shows the **Strength of Field** and **Incident Count**. The temperature is the **Track Temperature** and the time is your computer's **Local Time**.
+This overlay shows the nearby drivers **Ahead & Behind** on-track. This includes cars from every car class. In blue are cars that are a lap down and in red are those a lap ahead. The **Out Lap Indicator** shows when a car is on an out-lap. The last column shows the **Gap** in seconds to that car. The header shows the **Strength of Field** and **Incident Count**. The temperature is the **Track Temperature** and the time is the **Track Time** (can be changed to your computer's **Local Time** in options).
 
 <p align="center">
-  <img src="Images/Screenshots/Relative.png" width="400"/>
+  <img src="Images/Screenshots/Relative-IMSA.png" width="400"/>
 </p>
 
 There's an optional footer (not enabled by default) that shows additional session information typically seen in the Standings header.
@@ -138,6 +139,14 @@ This overlay shows information about the currently spectated driver when spectat
   <img src="Images/Screenshots/Highlighted-Driver.png" width="400"/>
 </p>
 
+## Pitlane Helper
+
+This overlay makes it easier to hit and maintain the target pit speed limit. The dual dial design is especially useful in cars without a speed limiter. Hide the parts of the overlay you don't need in the plugin's option page.
+
+<p align="center">
+  <img src="Images/Screenshots/Pitlane-Helper-Exit.png" width="300"/>
+</p>
+
 ## Dash Overlay
 
 This overlay shows various in-car settings and statuses. Useful when the in-game steering wheel is not visible in your FOV. The green boxes typically show statuses about "going faster" such as **DRS**, **ERS**, **P2P**, **OT** (Super Formula), and **Fuel Mix**.
@@ -207,3 +216,5 @@ The overlays in this collection are made by **benofficial2**.
 If you like them, consider following me on [Twitch](https://www.twitch.tv/benofficial2), [YouTube](https://www.youtube.com/@benofficial2?sub_confirmation=1), [Bluesky](https://bsky.app/profile/benofficial2.bsky.social) or making a [donation](https://streamelements.com/benofficial2/tip).
 
 And thank *you* for using them!
+
+<small>This project is not affiliated with iRacing or SimHub.</small>
